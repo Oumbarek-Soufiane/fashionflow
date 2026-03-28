@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;800&display=swap');
+
+.admin-users {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  font-family: 'Inter', sans-serif;
+  color: #ffffff;
+  background-color: #0d0d0d; /* Deep black workspace */
+  padding: 2rem; /* Gives it that dashboard frame feel */
+}
+
+/* ── Headers ── */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #facc15; /* Signature yellow accent */
+}
+
+.page-eyebrow {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #facc15; /* Yellow eyebrow */
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+}
+
+.page-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin: 0;
+}
+
+/* ── Data Table ── */
+.users-table-wrap {
+  background: #000000; /* Elevated dark gray container */
+  border: 1px solid #262626;
+  border-radius: 6px; /* Subtle hardware-like rounding */
+  overflow-x: auto;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+
+  th {
+    text-align: left;
+    padding: 1.2rem 1.5rem;
+    background: #000000;
+    color: #a3a3a3;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-bottom: 1px solid #262626;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #262626;
+    vertical-align: middle;
+    color: #d4d4d4;
+  }
+
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #202020; }
+}
+
+/* ── Cell Typography ── */
+.mono-cell {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  color: #facc15; /* Highlight IDs in yellow for quick scanning */
+}
+
+/* ── Role Badges ── */
+.role-badge {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.3rem 0.8rem;
+  border-radius: 4px;
+  display: inline-block;
+  text-align: center;
+  min-width: 80px;
+
+  /* Specific Role Colors */
+  &.admin {
+    background: #facc15; /* Bold yellow for high privilege */
+    color: #000000;
+    border: 1px solid #facc15 !important;
+  }
+
+  &.user {
+    background: transparent;
+    color: #a3a3a3;
+    border: 1px solid #404040;
+  }
+}
+
+/* ── Action Buttons ── */
+.action-btn {
+  padding: 0.5rem 1rem;
+  background: transparent;
+  color: #facc15;
+  border: 1px solid #facc15;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  margin-right: 0.5rem;
+
+  &:hover {
+    background: #facc15;
+    color: #000000;
+  }
+}
+
+.delete {
+  background: transparent;
+  color: #ff0000 !important;
+  border: 1px solid #ff0000 !important;
+  padding: 0.5rem 1rem;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    /* Kept red strictly for hover to maintain UX standards for destructive actions */
+    background: #ff0000; 
+    color: #ffffff !important;
+  }
+}

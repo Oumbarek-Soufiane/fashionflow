@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+pydantic
+scikit-learn
+scipy
+numpy
+pandas
+joblib
+psycopg2-binary
+httpx
+python-multipart

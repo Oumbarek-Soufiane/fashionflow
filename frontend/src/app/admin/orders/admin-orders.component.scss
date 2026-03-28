@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto:wght@400;500;700&display=swap');
+
+.admin-orders {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  font-family: var(--font-body);
+  color: var(--text);
+}
+
+/* ── Headers ── */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.page-eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--yellow);
+  margin-bottom: 0.3rem;
+  font-weight: bold;
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* ── Status Tabs Filter ── */
+.status-tabs {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+
+.status-tab {
+  padding: 0.6rem 1.2rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover { border-color: var(--yellow); color: var(--yellow); }
+  
+  &.active { 
+    background: var(--yellow); 
+    color: var(--black); 
+    border-color: var(--yellow);
+  }
+}
+
+/* ── Data Table ── */
+.orders-table-wrap {
+  background: var(--black);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+
+  th {
+    text-align: center;
+    padding: 1rem 1.2rem;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 1rem 1.2rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+    text-align: center;
+  }
+
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255, 234, 0, 0.05); }
+}
+
+/* ── Cell Typography ── */
+.mono-cell { font-weight: bold; color: var(--text); }
+.muted { color: var(--muted); font-weight: normal; text-transform: uppercase; font-size: 0.8rem; }
+.price-cell { font-family: var(--font-display); font-size: 1.1rem; font-weight: bold; color: var(--yellow); }
+
+/* ── Select Dropdown ── */
+.status-select {
+  appearance: none;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.5rem 2rem 0.5rem 0.8rem;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  background-image: url('data:image/svg+xml;utf8,<svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L5 5L9 1" stroke="%23FFF" stroke-width="2" stroke-linecap="square"/></svg>');
+  background-repeat: no-repeat;
+  background-position: right 0.8rem center;
+  transition: all 0.1s;
+
+  &:focus {
+    outline: none;
+    border: 2px solid var(--yellow);
+    padding: calc(0.5rem - 1px) calc(2rem - 1px) calc(0.5rem - 1px) calc(0.8rem - 1px);
+  }
+}
+
+/* ── Action Buttons ── */
+.action-btn {
+  padding: 0.5rem 1.2rem;
+  border: 1px solid var(--border);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: transparent;
+  color: var(--text);
+  
+  &:hover {
+    background: var(--surface);
+    color: var(--yellow);
+    border-color: var(--yellow);
+  }
+}

@@ -1,0 +1,354 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto:wght@400;500;700&display=swap');
+
+.adidas-auth-page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  max-width: 1100px;
+  margin: 4rem auto;
+  padding: 0 2rem;
+  font-family: 'Roboto', sans-serif;
+  color: var(--text); /* White text */
+
+  @media (max-width: 800px) {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+.auth-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 2.2rem;
+  text-transform: uppercase;
+  margin-top: 0;
+  margin-bottom: 2rem;
+  line-height: 1.1;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* ── Form Styling ── */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.3rem;
+}
+
+.field-label {
+  font-size: 0.85rem;
+  color: var(--text);
+  font-weight: 500;
+  
+  .required { color: var(--red); }
+}
+
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.google-btn-wrapper {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.field-input {
+  width: 100%;
+  border: 1px solid var(--border); /* Dark border */
+  padding: 1rem 1rem;
+  font-family: 'Roboto', sans-serif;
+  font-size: 1rem;
+  outline: none;
+  background: var(--surface); /* Dark grey background */
+  color: var(--text); /* White typing text */
+  transition: border-color 0.1s;
+
+  &:focus { border: 2px solid var(--yellow); padding: calc(1rem - 1px); } /* 🔥 Yellow focus */
+  &.error { border: 1px solid var(--red); }
+  &.error:focus { border: 2px solid var(--red); padding: calc(1rem - 1px); }
+  
+  &::placeholder { color: var(--gray-500); }
+}
+
+.toggle-pass {
+  position: absolute;
+  right: 1rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+  padding: 0;
+  color: var(--gray-400);
+
+  &:hover { color: var(--yellow); } /* Yellow on hover */
+}
+
+.error-icon-btn {
+  position: absolute;
+  right: 1rem;
+  background: none;
+  border: none;
+  color: var(--red);
+  font-size: 1.2rem;
+}
+
+.field-error {
+  color: var(--red);
+  font-size: 0.75rem;
+  margin-top: 0.4rem;
+  font-weight: bold;
+}
+
+.forgot-link {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  text-decoration: underline;
+  color: var(--yellow); /* Yellow Link */
+  text-align: right;
+  margin-top: 0.5rem;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+
+  &:hover { background: var(--yellow); color: var(--black); text-decoration: none; padding: 2px; }
+}
+
+/* ── Checkbox ── */
+.checkbox-row {
+  margin-top: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.custom-checkbox {
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding-left: 30px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  user-select: none;
+  color: var(--text);
+
+  input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; }
+  
+  .checkmark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 20px;
+    width: 20px;
+    border: 1px solid var(--gray-400);
+    background-color: var(--surface); /* Dark grey box */
+  }
+  
+  &:hover input ~ .checkmark { border-color: var(--yellow); }
+  
+  input:checked ~ .checkmark { background-color: var(--yellow); border-color: var(--yellow); }
+  
+  .checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+    left: 6px;
+    top: 2px;
+    width: 5px;
+    height: 10px;
+    border: solid var(--black); /* Black tick on yellow box */
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  
+  input:checked ~ .checkmark:after { display: block; }
+
+  .inline-link {
+    color: var(--yellow);
+    text-decoration: underline;
+    margin-left: 4px;
+    &:hover { background: var(--yellow); color: var(--black); text-decoration: none; }
+  }
+}
+
+/* ── Buttons ── */
+.button-container {
+  display: flex;
+}
+
+.btn-adidas {
+  background: var(--yellow); /* 🔥 Yellow Button */
+  color: var(--black);
+  border: none;
+  padding: 1rem 1.2rem;
+  font-family: 'Oswald', sans-serif;
+  font-size: 1rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  min-width: 220px;
+  transition: transform 0.2s, background 0.2s;
+  position: relative;
+  
+  &:hover { background: #d6c500; transform: translateY(-2px); }
+  &:disabled { background: var(--border); color: var(--gray-400); cursor: not-allowed; transform: none; }
+}
+
+.google-btn-wrapper {
+  position: relative;
+  display: inline-block;
+  min-width: 220px;
+}
+
+.google-invisible-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  z-index: 10;
+  overflow: hidden;
+  cursor: pointer;
+  
+  ::ng-deep asl-google-signin-button {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+}
+
+.or {
+  padding: 0 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  color: var(--gray-500);
+}
+
+.btn-social {
+  flex: 1;
+  background: var(--surface); /* Dark button */
+  color: var(--text);         /* White text */
+  border: 1px solid var(--border);
+  padding: 1rem;
+  font-family: 'Oswald', sans-serif;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  
+  &:hover { 
+    border-color: var(--yellow); 
+    color: var(--yellow); 
+    padding: calc(1rem - 1px); 
+    border-width: 2px;
+  }
+}
+
+.terms-text {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--muted);
+  
+  a {
+    color: var(--yellow);
+    text-decoration: underline;
+    &:hover { background: var(--yellow); color: var(--black); text-decoration: none; }
+  }
+}
+
+/* ── Right Promo Column ── */
+.promo-desc {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  color: var(--text);
+}
+
+.perks-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem 0;
+  
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    font-size: 1rem;
+    line-height: 1.4;
+    margin-bottom: 1rem;
+    color: var(--text);
+    
+    svg { flex-shrink: 0; color: var(--yellow); } /* Yellow Icons */
+  }
+}
+
+.demo-creds {
+  margin-top: 2rem;
+  display: flex;
+  gap: 1rem;
+}
+
+.demo-btn {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 5px 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover { border-color: var(--yellow); color: var(--yellow); }
+}
+
+/* ── RTL (Arabic) Adjustments ── */
+:host-context([dir="rtl"]) {
+  .field-input {
+    padding-right: 1rem !important; 
+    padding-left: 6rem !important;  
+  }
+
+  .toggle-pass {
+    right: auto !important;       
+    left: 1rem !important;        
+    flex-direction: row-reverse !important; 
+  }
+
+  .error-icon-btn {
+    right: auto !important;
+    left: 1rem !important;
+  }
+}

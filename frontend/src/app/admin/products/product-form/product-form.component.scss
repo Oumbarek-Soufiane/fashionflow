@@ -1,0 +1,460 @@
+// ─── Theme Variables (Strict Monochrome) ──────────────────────────
+$bg-main: #ffffff;
+$text-primary: #000000;
+$text-muted: #555555;
+$border-color: #000000; // Bold, solid black borders
+$input-bg: #ffffff;
+$accent-color: #000000; // Used for buttons and active states
+$accent-text-color: #ffffff; // Text on top of black backgrounds
+$error-color: #ef4444; // Kept for validation (minimal)
+$success-color: #000000; // Using black for success checkmarks
+
+// ─── Base Styles ──────────────────────────────────────────────────
+.product-form-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  background-color: $bg-main;
+  color: $text-primary;
+  // Use the clean sans-serif font from your Users list image
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.form-page-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid $border-color;
+  
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    color: $text-primary;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    &:hover { text-decoration: underline; }
+  }
+
+  .page-eyebrow {
+    color: $text-muted;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 0 0 0.5rem 0;
+  }
+
+  .page-title {
+    font-size: 2.25rem;
+    font-weight: 700;
+    margin: 0;
+    // Removed the serif font
+    font-family: inherit; 
+    letter-spacing: -0.03em;
+  }
+}
+
+.form-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 2rem;
+  align-items: start;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ─── Containers (Cards) ────────────────────────────────────────────
+.form-card {
+  background: $bg-main;
+  border: 1px solid $border-color; // Sharp black line
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+
+  .card-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0 0 1.5rem 0;
+    font-family: inherit;
+  }
+
+  .card-hint {
+    font-size: 0.875rem;
+    color: $text-muted;
+    margin-top: -1rem;
+    margin-bottom: 1.5rem;
+  }
+}
+
+// ─── Form Fields ──────────────────────────────────────────────────
+.field {
+  margin-bottom: 1.5rem;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.field-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: $text-primary;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.field-input, .field-textarea, .field-select {
+  width: 100%;
+  background: $input-bg;
+  border: 1px solid $border-color; // Sharp black border
+  border-radius: 0; // Square edges for high contrast
+  color: $text-primary;
+  padding: 0.875rem;
+  font-size: 1rem;
+  font-family: inherit;
+  box-sizing: border-box;
+  transition: box-shadow 0.2s;
+
+  &::placeholder { color: #aaaaaa; }
+  
+  &:focus {
+    outline: none;
+    // Bold border on focus
+    box-shadow: 0 0 0 1px $border-color; 
+  }
+}
+
+.field-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M1 4l5 5 5-5' stroke='%23000000' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+}
+
+.field-textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.field-error {
+  display: block;
+  color: $error-color;
+  font-size: 0.75rem;
+  margin-top: 0.5rem;
+  font-weight: 500;
+}
+
+.input-with-prefix {
+  display: flex;
+  align-items: center;
+  border: 1px solid $border-color;
+  border-radius: 0;
+  
+  &:focus-within { box-shadow: 0 0 0 1px $border-color; }
+
+  .input-prefix {
+    padding: 0 1rem;
+    color: $text-primary;
+    font-weight: 600;
+    border-right: 1px solid $border-color;
+  }
+
+  .with-prefix {
+    border: none;
+    box-shadow: none;
+  }
+}
+
+// ─── Image Drag & Drop (Strict Monochrome) ────────────────────────
+.drop-zone {
+  border: 2px dashed $border-color; // Black dashed border
+  border-radius: 0;
+  padding: 3rem 2rem;
+  text-align: center;
+  cursor: pointer;
+  background: $bg-main;
+  transition: background-color 0.2s;
+
+  &:hover, &.drag-over {
+    background-color: #f5f5f5; // Very light gray pulse
+    border-style: solid;
+  }
+  
+  &.has-files { padding: 1rem; }
+
+  .hidden-input { display: none; }
+  .drop-icon { color: $text-primary; margin-bottom: 1rem; } // Black icon
+  .drop-text { margin: 0 0 0.5rem 0; font-size: 1rem; font-weight: 600; }
+  .drop-hint { margin: 0; font-size: 0.8125rem; color: $text-muted; }
+  
+  .drop-zone-add {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: $text-primary;
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+  }
+}
+
+// ─── Image Grid (Strict Monochrome) ───────────────────────────────
+.image-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.image-preview-item {
+  position: relative;
+  border: 1px solid $border-color;
+  padding: 0.25rem;
+  
+  .preview-image-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1/1; // Square
+    overflow: hidden;
+    background: #eeeeee;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .preview-overlay {
+      position: absolute;
+      inset: 0;
+      // High contrast overlay
+      background: rgba(0,0,0,0.8); 
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 0.5rem;
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+
+    &:hover .preview-overlay { opacity: 1; }
+
+    .preview-action {
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: white;
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      align-self: flex-end;
+      &:hover { background: $error-color; }
+      &.star { align-self: flex-start; font-size: 1.25rem; color: #aaaaaa; }
+      &.star:hover { background: transparent; color: #ffffff; }
+    }
+
+    .uploaded-check {
+      position: absolute;
+      bottom: 8px; right: 8px;
+      // Black checkmark background
+      background: $success-color; 
+      color: $accent-text-color;
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+  }
+
+  .preview-info {
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    padding: 0 0.25rem 0.25rem 0.25rem;
+    
+    .main-badge {
+      display: inline-block;
+      // Black main badge
+      background: $accent-color; 
+      color: $accent-text-color;
+      padding: 3px 6px;
+      font-weight: 700;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+    
+    .img-name { margin: 0; color: $text-primary; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .img-size { margin: 2px 0 0 0; color: $text-muted; }
+    .img-status-ok { margin: 2px 0 0 0; color: #000000; font-weight: 600; }
+    .img-status-pending { margin: 2px 0 0 0; color: #555555; }
+  }
+
+  // Active border for main image
+  &.main-image { border-width: 2px; } 
+}
+
+.url-divider {
+  text-align: center;
+  margin: 1.5rem 0;
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 0; right: 0;
+    border-top: 1px solid $border-color;
+  }
+  span {
+    background: $bg-main;
+    padding: 0 1rem;
+    color: $text-primary;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    position: relative;
+  }
+}
+
+// ─── Sizes Grid (Black and White) ─────────────────────────────────
+.size-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+
+  .size-toggle-btn {
+    background: transparent;
+    border: 1px solid $border-color; // Black border
+    color: $text-primary;
+    padding: 0.75rem;
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 600;
+    font-family: inherit;
+    transition: all 0.15s;
+
+    &:hover { background-color: #f5f5f5; }
+    
+    // Active state is solid black
+    &.active {
+      background: $accent-color; // Black background
+      border-color: $accent-color;
+      color: $accent-text-color; // White text
+    }
+  }
+}
+
+// ─── Custom Toggle Switch (Black and White) ───────────────────────
+.toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid rgba($border-color, 0.2);
+  &:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .toggle-info {
+    .toggle-label { margin: 0; font-size: 1rem; font-weight: 600; color: $text-primary; }
+    .toggle-desc { margin: 4px 0 0 0; font-size: 0.8125rem; color: $text-muted; }
+  }
+
+  .toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 26px;
+
+    input { opacity: 0; width: 0; height: 0; }
+    
+    .toggle-track {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: #cccccc; // Unchecked is light gray
+      border-radius: 0; // Square edges
+      transition: .2s;
+
+      &::before {
+        position: absolute;
+        content: "";
+        height: 20px; width: 20px;
+        left: 3px; bottom: 3px;
+        background-color: white; // Knob is white
+        border-radius: 0;
+        transition: .2s;
+      }
+    }
+
+    // Checked is pure black
+    input:checked + .toggle-track { background-color: #000000; }
+    input:checked + .toggle-track::before { transform: translateX(22px); }
+  }
+}
+
+// ─── Buttons (Strong Black Buttons) ───────────────────────────────
+.btn-publish {
+  width: 100%;
+  // Solid black background
+  background: $accent-color; 
+  color: $accent-text-color;
+  border: 1px solid $accent-color;
+  border-radius: 0;
+  padding: 1rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  margin-bottom: 1rem;
+  transition: opacity 0.2s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+
+  &:hover:not(:disabled) { opacity: 0.85; }
+  &:disabled { opacity: 0.4; cursor: not-allowed; }
+}
+
+.btn-cancel {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 1rem;
+  color: $text-primary;
+  background: $bg-main;
+  border: 1px solid $border-color;
+  border-radius: 0;
+  text-decoration: none;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: background-color 0.2s;
+  box-sizing: border-box;
+
+  &:hover { background-color: #f5f5f5; }
+}
+
+// ─── Status Messages ──────────────────────────────────────────────
+.success-msg { color: #000000; font-weight: 600; font-size: 0.875rem; margin-bottom: 1rem; }
+.error-msg { color: $error-color; font-weight: 600; font-size: 0.875rem; margin-bottom: 1rem; }
+
+// Monochrome Spinner Animation
+.spinner-sm {
+  width: 16px; height: 16px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-radius: 50%;
+  border-top-color: #fff;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }

@@ -1,0 +1,519 @@
+.catalog-page { 
+  min-height: 100vh; 
+  background: var(--bg); /* Dark background */
+  color: var(--text);    /* White text */
+}
+
+/* ── Topbar ─── */
+.catalog-topbar {
+  border-bottom: 1px solid var(--border); /* Dark border */
+  background: var(--bg); /* Solid black */
+  position: sticky;
+  top: 60px;
+  z-index: 100;
+}
+
+.catalog-topbar-inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 1rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.breadcrumb {
+  font-size: 0.72rem;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.bc-sep { color: var(--gray-400); }
+.bc-active { color: var(--yellow); font-weight: 700; } /* Yellow breadcrumb active */
+
+.catalog-heading {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.3rem;
+}
+
+.result-count {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-right: auto;
+}
+
+.filter-toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 0.45rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: var(--font-body);
+
+  &:hover { border-color: var(--yellow); background: var(--yellow); color: var(--black); } /* Yellow Hover */
+}
+
+.sort-select {
+  border: 1px solid var(--border);
+  padding: 0.45rem 0.8rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  outline: none;
+  background: var(--surface); /* Dark grey */
+  color: var(--text); /* White text */
+  font-family: var(--font-body);
+  transition: border-color 0.2s;
+
+  &:focus { border-color: var(--yellow); } /* Yellow outline */
+  option { text-transform: none; letter-spacing: normal; background: var(--surface); color: var(--text); }
+}
+
+/* ── Body layout ─── */
+.catalog-body {
+  display: flex;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* ── Filter sidebar ─── */
+.filter-sidebar {
+  width: 0;
+  overflow: hidden;
+  transition: width 0.3s ease;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border);
+  background: var(--bg);
+
+  &.visible { width: 260px; }
+}
+
+.filter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 1.5rem 0;
+}
+
+.filter-title {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text);
+}
+
+.clear-all {
+  background: none;
+  border: none;
+  font-size: 0.72rem;
+  color: var(--muted);
+  cursor: pointer;
+  text-decoration: underline;
+  font-family: var(--font-body);
+
+  &:hover { color: var(--yellow); } /* Yellow hover */
+}
+
+.filter-group {
+  border-bottom: 1px solid var(--border);
+}
+
+.filter-group-toggle {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s;
+
+  &:hover { background: var(--surface); color: var(--yellow); }
+
+  span { font-size: 1rem; font-weight: 400; color: var(--gray-400); }
+}
+
+.filter-group-body { padding: 0.5rem 1.5rem 1.2rem; }
+
+.filter-search-input {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  padding: 0.55rem 0.8rem;
+  font-size: 0.8rem;
+  outline: none;
+  font-family: var(--font-body);
+  transition: border-color 0.2s;
+
+  &:focus { border-color: var(--yellow); }
+  &::placeholder { color: var(--gray-500); }
+}
+
+.filter-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.45rem 0;
+  cursor: pointer;
+  font-size: 0.82rem;
+  position: relative;
+  color: var(--text);
+
+  input { position: absolute; opacity: 0; width: 0; height: 0; }
+
+  span:first-of-type { flex: 1; }
+
+  .filter-check-box {
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid var(--gray-400); /* Dark outline */
+    background: transparent;
+    flex-shrink: 0;
+    transition: all 0.15s;
+    position: relative;
+  }
+
+  input:checked ~ .filter-check-box {
+    background: var(--yellow); /* 🔥 Yellow Box */
+    border-color: var(--yellow);
+
+    &::after {
+      content: '✓';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: var(--black); /* Black Checkmark */
+      font-size: 0.6rem;
+      font-weight: 900;
+    }
+  }
+
+  &:hover .filter-check-box { border-color: var(--yellow); }
+}
+
+.size-filter-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.size-filter-btn {
+  padding: 0.4rem 0.7rem;
+  border: 1.5px solid var(--gray-400);
+  background: transparent;
+  color: var(--text);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: var(--font-body);
+  text-transform: uppercase;
+
+  &:hover  { border-color: var(--yellow); color: var(--yellow); }
+  &.active { background: var(--yellow); color: var(--black); border-color: var(--yellow); font-weight: 800; }
+}
+
+.price-display {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--yellow); /* Price in Yellow */
+}
+
+.price-range-input {
+  width: 100%;
+  appearance: none;
+  height: 2px;
+  background: var(--border); /* Dark track */
+  outline: none;
+  cursor: pointer;
+  margin: 0.3rem 0;
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    background: var(--yellow); /* Yellow Thumb */
+    border-radius: 50%;
+    cursor: pointer;
+  }
+}
+
+.price-presets {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 0.8rem;
+}
+
+.price-preset {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.4rem 0.6rem;
+  font-size: 0.72rem;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-body);
+  transition: all 0.15s;
+
+  &:hover { border-color: var(--yellow); background: var(--yellow); color: var(--black); font-weight: bold; }
+}
+
+/* ── Products area ─── */
+.products-area {
+  flex: 1;
+  min-width: 0;
+  padding: 2rem 3rem;
+}
+
+.active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 1.5rem;
+}
+
+.filter-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: rgba(255, 234, 0, 0.1); /* Transparent yellow */
+  color: var(--yellow); /* Yellow text */
+  border: 1px solid var(--yellow); /* Yellow border */
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-family: var(--font-body);
+
+  button {
+    background: none;
+    border: none;
+    color: var(--yellow);
+    cursor: pointer;
+    font-size: 0.9rem;
+    line-height: 1;
+    padding: 0;
+    opacity: 0.7;
+
+    &:hover { opacity: 1; color: var(--red); } /* Turns red on hover to delete */
+  }
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); /* Made slightly wider to match new padding */
+  gap: 2rem; /* 🔥 Premium spacing, matches the Home Page */
+  background: transparent; /* Fixed gray boxes showing through */
+}
+
+/* ── Skeletons ─── */
+.skeleton {
+  background: transparent;
+}
+
+.skeleton-img {
+  aspect-ratio: 3 / 4;
+  background: linear-gradient(90deg, var(--surface) 25%, var(--gray-300) 50%, var(--surface) 75%); /* Dark shimmer */
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 2px;
+}
+
+.skeleton-text {
+  height: 10px;
+  margin: 8px 0;
+  background: linear-gradient(90deg, var(--surface) 25%, var(--gray-300) 50%, var(--surface) 75%); /* Dark shimmer */
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite 0.1s;
+  border-radius: 2px;
+
+  &.short  { width: 40%; }
+  &.medium { width: 60%; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── No results ─── */
+.no-results {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8rem 4rem;
+  gap: 1rem;
+  color: var(--muted);
+  text-align: center;
+
+  p { font-size: 0.9rem; }
+  svg { opacity: 0.3; }
+}
+
+.btn-reset {
+  padding: 0.7rem 2rem;
+  background: var(--yellow);
+  color: var(--black);
+  border: none;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover { background: #d6c500; transform: translateY(-2px); }
+}
+
+/* ── Pagination ─── */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.page-btn {
+  padding: 0.65rem 1.5rem;
+  border: 1.5px solid var(--gray-400);
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover:not(:disabled) { background: var(--yellow); color: var(--black); border-color: var(--yellow); }
+  &:disabled { opacity: 0.35; cursor: not-allowed; border-color: var(--border); }
+}
+
+.page-info {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+
+/* ── TYPOGRAPHY IMPROVEMENTS (Bigger & Semi-Bold) ── */
+
+/* 1. Sidebar Headers ("تصفية", "الفئة", etc.) */
+.filter-title {
+  font-size: 1.2rem !important;
+  font-weight: 600 !important; /* Semi-bold */
+}
+
+.filter-group-toggle {
+  font-size: 1.1rem !important;
+  font-weight: 600 !important;
+}
+
+/* 2. Sidebar Items (The actual categories: "بلايز", "بناطيل") */
+.filter-check span {
+  font-size: 1rem !important;
+  font-weight: 500 !important; /* Medium/Semi-bold */
+}
+
+/* 3. Top Bar Controls (The "إخفاء" button and "الأحدث" dropdown) */
+.filter-toggle-btn, 
+.sort-select {
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+}
+
+/* 4. Item Count ("1 عناصر") */
+.result-count {
+  font-size: 1rem !important;
+  font-weight: 500 !important;
+}
+
+/* 5. Breadcrumbs ("الرئيسية > جميع الملابس") */
+.breadcrumb {
+  font-size: 0.95rem !important;
+  font-weight: 500 !important;
+}
+
+/* 6. Price Preset Buttons ("أقل من 50 دولار") */
+.price-preset {
+  font-size: 0.95rem !important;
+  font-weight: 500 !important;
+}
+
+/* 7. Price Range Display Text ("$ 0") */
+.price-display span {
+  font-size: 1.1rem !important;
+  font-weight: 600 !important;
+}
+
+/* 8. Clear All Link ("مسح الكل") */
+.filter-header .clear-all {
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+}
+
+/* 9. Plus/Minus Toggle Icons (+ / -) */
+.filter-group-toggle span {
+  font-size: 1.6rem !important; /* Huge boost so they are easy to tap */
+  line-height: 1 !important;
+  color: var(--yellow) !important; /* Made the +/- yellow */
+}
+
+/* 10. Active Filter Chips (The boxes like "بلايز x") */
+.active-filters .filter-chip {
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  padding: 0.5rem 1rem !important; 
+}
+
+/* The 'x' close button inside the chip */
+.active-filters .filter-chip button {
+  font-size: 1.4rem !important; 
+  padding-right: 0.5rem !important; 
+}

@@ -1,0 +1,282 @@
+/* ── Premium Dark Streetwear Variables ── */
+/* Inheriting global variables from styles.css (var(--bg), var(--text), var(--yellow), etc.) */
+
+.orders-page {
+  min-height: 100vh;
+  background: var(--bg); /* Deep black */
+  color: var(--text);    /* White text */
+  font-family: var(--font-body);
+}
+
+/* ── Header ── */
+.orders-header {
+  padding: 3rem 4rem;
+  border-bottom: 1px solid var(--border); /* Sleek dark line */
+  background: var(--bg);
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--yellow); /* Eyebrow pops in Yellow */
+}
+
+/* ── Body ── */
+.orders-body {
+  padding: 4rem;
+  max-width: 1000px;
+  margin: 0 auto;
+
+  @media (max-width: 900px) {
+    padding: 2rem;
+  }
+}
+
+/* ── Loading & Empty States ── */
+.loading-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 5rem 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text);
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--border);
+  border-top-color: var(--yellow); /* Yellow spinning accent */
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.empty-orders {
+  text-align: center;
+  padding: 6rem 2rem;
+  background: var(--surface); /* Dark grey box */
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.empty-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  color: var(--text);
+}
+
+.empty-desc {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+
+.btn-brutal {
+  display: inline-block;
+  padding: 1rem 2rem;
+  background: var(--yellow); /* Yellow Button */
+  color: var(--black);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  transition: all 0.2s;
+  border: none;
+
+  &:hover {
+    background: #d6c500;
+    transform: translateY(-2px);
+  }
+}
+
+/* ── Order Cards ── */
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem; /* Spacing between distinct orders */
+}
+
+.order-card {
+  border: 1px solid var(--border);
+  background: transparent; /* Blends into the black background */
+}
+
+/* ── Order Header (The Top Bar of Each Order) ── */
+.order-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface); /* Dark grey header */
+}
+
+.order-info-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+
+  &.status-block {
+    margin-left: auto;
+    align-items: flex-end;
+    justify-content: center;
+  }
+}
+
+.info-label {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.info-value {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.05em;
+
+  &.grand-total {
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--yellow); /* Total Price in Yellow */
+  }
+}
+
+/* ── Brutalist Status Badges ── */
+.status-badge {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+}
+
+/* 🌙 Dark Mode Neon Status Colors */
+.status-badge.pending { color: var(--yellow); border-color: var(--yellow); background: rgba(255, 234, 0, 0.1); }
+.status-badge.paid { color: var(--green); border-color: var(--green); background: rgba(26, 122, 60, 0.1); }
+.status-badge.processing { color: #4dabf7; border-color: #4dabf7; background: rgba(77, 171, 247, 0.1); }
+.status-badge.shipped { color: #4dabf7; border-color: #4dabf7; background: rgba(77, 171, 247, 0.1); }
+.status-badge.delivered { color: var(--green); border-color: var(--green); background: rgba(26, 122, 60, 0.1); }
+.status-badge.cancelled { color: var(--red); border-color: var(--red); background: rgba(212, 0, 0, 0.1); }
+
+/* ── Order Items ── */
+.order-items {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.order-item {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  gap: 1.5rem;
+  align-items: center;
+
+  @media (max-width: 600px) {
+    grid-template-columns: 60px 1fr;
+    .item-price {
+      grid-column: 2;
+      justify-self: start;
+    }
+  }
+}
+
+.item-img-wrap {
+  width: 80px;
+  height: 100px;
+  border: 1px solid var(--border);
+  background: var(--surface); /* Dark background while loading */
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0.9;
+  }
+}
+
+.item-name {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+  transition: color 0.2s;
+  
+  &:hover { color: var(--yellow); cursor: pointer; }
+}
+
+.item-meta {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.item-price {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--yellow); /* Item prices in Yellow */
+}
+
+/* ── RTL (Arabic) Adjustments for Orders ── */
+:host-context([dir="rtl"]) {
+  
+  /* 1. Force the status block to eat up all empty space and align to the far left edge */
+  .status-block {
+    flex-grow: 1 !important;
+    display: flex !important;
+    justify-content: flex-end !important; 
+    margin-right: auto !important;
+  }
+
+  /* 2. Push the item row price completely to the left wall */
+  .order-item {
+    display: flex;
+    width: 100%;
+  }
+
+  .item-price {
+    margin-right: auto !important;
+    text-align: left !important;
+  }
+}

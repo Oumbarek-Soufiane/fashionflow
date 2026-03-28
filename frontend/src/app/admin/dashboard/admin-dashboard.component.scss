@@ -1,0 +1,291 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto:wght@400;500;700&display=swap');
+
+.dashboard { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 2.5rem; 
+  font-family: var(--font-body);
+  color: var(--text);
+}
+
+/* ── Headers ── */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.page-eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--yellow);
+  margin-bottom: 0.3rem;
+  font-weight: bold;
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  margin: 0;
+  color: var(--text);
+}
+
+.date-badge {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-weight: bold;
+}
+
+/* ── KPI Grid ── */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  @media (max-width: 1200px) { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 600px)  { grid-template-columns: 1fr; }
+}
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: var(--yellow);
+    box-shadow: 4px 4px 0 var(--yellow); /* Yellow brutalist shadow */
+  }
+}
+
+.kpi-icon {
+  width: 50px;
+  height: 50px;
+  background: var(--yellow);
+  color: var(--black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.kpi-content { flex: 1; }
+
+.kpi-label {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin: 0 0 0.4rem 0;
+}
+
+.kpi-value {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 900;
+  line-height: 1;
+  margin: 0 0 0.5rem 0;
+  color: var(--text);
+}
+
+.kpi-delta {
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: var(--muted);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  &.positive { color: var(--green); }
+  &.warn { color: var(--red); }
+}
+
+/* ── Dashboard Body ── */
+.dashboard-body {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 2rem;
+  @media (max-width: 1100px) { grid-template-columns: 1fr; }
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.5rem;
+
+  h3 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin: 0;
+    color: var(--text);
+  }
+}
+
+.btn-adidas-sm {
+  background: transparent;
+  color: var(--yellow);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s;
+
+  &:hover { color: var(--white); }
+}
+
+/* ── Orders Table ── */
+.table-wrap {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  overflow-x: auto;
+}
+
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+
+  th {
+    text-align: left;
+    padding: 1rem;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--border);
+  }
+
+  td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+    color: var(--text);
+  }
+
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255, 234, 0, 0.05); } /* Subtle yellow tint on hover */
+}
+
+.order-id { font-family: var(--font-display); font-weight: bold; color: var(--muted); }
+.customer-name { font-weight: bold; color: var(--text); }
+.order-amount { font-family: var(--font-display); font-size: 1.1rem; font-weight: bold; color: var(--yellow); }
+.order-date { color: var(--muted); font-size: 0.85rem; text-transform: uppercase; font-weight: bold; }
+
+/* ── Status Badges ── */
+.status-badge {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+
+  &.paid, &.shipped, &.delivered { color: var(--green); border-color: var(--green); }
+  &.pending { color: var(--yellow); border-color: var(--yellow); }
+  &.cancelled { color: var(--red); border-color: var(--red); }
+}
+
+.empty-state {
+  padding: 3rem;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* ── Quick Actions ── */
+.action-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.action-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+  width: 100%;
+
+  .action-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    transition: all 0.2s;
+    color: var(--white);
+  }
+
+  .action-text { flex: 1; }
+
+  .action-title {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin: 0 0 0.2rem 0;
+  }
+
+  .action-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin: 0;
+    transition: color 0.2s;
+  }
+
+  .arrow-icon {
+    font-size: 1.2rem;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+
+  /* Hover Effect */
+  &:hover {
+    border-color: var(--yellow);
+    
+    .action-icon { background: var(--yellow); color: var(--black); border-color: var(--yellow); }
+    .action-title { color: var(--yellow); }
+    .action-desc { color: var(--text); }
+    .arrow-icon { color: var(--yellow); }
+  }
+}

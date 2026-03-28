@@ -1,0 +1,170 @@
+spring:
+  application:
+    name: fashionflow-backend
+
+  # ── Database ──────────────────────────────────────────────
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/fashionflow}
+    username: ${DB_USER:fashionflow}
+    password: ${DB_PASS:fashionflow_secret}
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 20000
+      idle-timeout: 300000
+      max-lifetime: 1200000
+
+  jpa:
+    hibernate:
+      ddl-auto: update               # Flyway manages schema
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        default_batch_fetch_size: 20
+        jdbc:
+          batch_size: 25
+          order_inserts: true
+          order_updates: true
+
+  # ── Flyway ────────────────────────────────────────────────
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+  # ── Redis ─────────────────────────────────────────────────
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASS:}
+      timeout: 2000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 4
+          min-idle: 2
+
+  # ── Kafka ─────────────────────────────────────────────────
+  kafka:
+    bootstrap-servers: ${KAFKA_BROKERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      retries: 3
+    consumer:
+      group-id: fashionflow-backend
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "com.fashionflow.*"
+
+  # ── File Upload ───────────────────────────────────────────
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 50MB
+
+  # ── Cache ─────────────────────────────────────────────────
+  cache:
+    type: redis
+    redis:
+      time-to-live: 1800000   # 30 minutes
+
+# ── Server ────────────────────────────────────────────────
+server:
+  port: ${PORT:8080}
+  compression:
+    enabled: true
+    mime-types: application/json,application/xml,text/html,text/xml,text/plain
+  error:
+    include-message: never
+    include-stacktrace: never
+
+# ── JWT Security ──────────────────────────────────────────
+# ── JWT Security ──────────────────────────────────────────
+app:
+  jwt:
+    secret: ${JWT_SECRET:VGhpcy1pcy1hLXN1cGVyLXNlY3JldC1rZXktZm9yLWp3dC10b2tlbnMtc2VjdXJpdHk=}
+    expiration-ms: 86400000          # 24 hours
+    refresh-expiration-ms: 604800000 # 7 days
+  google:
+    client-id: ${GOOGLE_CLIENT_ID:842648426160-95vctekq3l5biuk3343vof5ubbo3n43k.apps.googleusercontent.com}
+
+   # ── Stripe ───────────────────────────────────────────────
+  stripe:
+    secret-key: "sk_test_51SU7bxFDMWfT1s77vhKLu2fPDRglaycjc3yCVvFqpZUW9HpJBsm02Ct6RxBvfPMIqBDDTlbwzqg7WtPv1i3vJAeh00EjazbZKR"
+    webhook-secret: ${STRIPE_WEBHOOK_SECRET:whsec_your_secret}
+    currency: usd
+
+  # ── AI Recommendation Service ─────────────────────────────
+  recommendation:
+    service-url: ${AI_SERVICE_URL:http://localhost:8001}
+    timeout-seconds: 5
+    cache-ttl-minutes: 30
+    fallback-to-trending: true
+ 
+
+  # ── CORS ─────────────────────────────────────────────────
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:4200,http://localhost:3000}
+    allowed-methods: GET,POST,PUT,PATCH,DELETE,OPTIONS
+    allowed-headers: "*"
+    allow-credentials: true
+    max-age: 3600
+
+# ── Actuator ─────────────────────────────────────────────
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when-authorized
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+# ── Logging ───────────────────────────────────────────────
+logging:
+  level:
+    com.fashionflow: INFO
+    org.springframework.security: WARN
+    org.hibernate.SQL: WARN
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+---
+# ── Production overrides ──────────────────────────────────
+spring:
+  config:
+    activate:
+      on-profile: prod
+  jpa:
+    show-sql: false
+
+logging:
+  level:
+    com.fashionflow: WARN
+    root: ERROR
+
+  # ── File Upload ───────────────────────────────────────────
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 50MB
+
+app:
+  upload:
+    dir: ${UPLOAD_DIR:uploads}
+    base-url: ${UPLOAD_BASE_URL:http://localhost:8080/uploads}
+
+  # ── File Upload ───────────────────────────────────────────
+
