@@ -17,7 +17,7 @@ public class CategoryService {
 
     public List<CategoryDTO> getAllCategories() {
         return categoryRepo.findAll().stream()
-            .map(c -> new CategoryDTO(c.getId(), c.getName(), c.getDescription()))
+            .map(c -> new CategoryDTO(c.getId(), c.getName(), c.getDescription(), c.getImageUrl()))
             .toList();
     }
 
@@ -26,23 +26,20 @@ public class CategoryService {
         if (categoryRepo.existsByNameIgnoreCase(request.name())) {
             throw new RuntimeException("Category already exists!");
         }
-        
         Category category = Category.builder()
             .name(request.name())
             .description(request.description())
+            .imageUrl(request.imageUrl()) 
             .build();
-            
         category = categoryRepo.save(category);
-        return new CategoryDTO(category.getId(), category.getName(), category.getDescription());
+        return new CategoryDTO(category.getId(), category.getName(), category.getDescription(), category.getImageUrl());
     }
 
-    // 👇 THIS IS THE METHOD THE COMPILER WAS LOOKING FOR 👇
     @Transactional
     public CategoryDTO updateCategory(UUID id, CategoryDTO request) {
         Category category = categoryRepo.findById(id)
-            .orElseThrow(() -> new RuntimeException("Category not found!"));
+                                        .orElseThrow(() -> new RuntimeException("Category not found!"));
         
-        // Prevent renaming to an existing category (unless it's the same category)
         if (!category.getName().equalsIgnoreCase(request.name()) && 
             categoryRepo.existsByNameIgnoreCase(request.name())) {
             throw new RuntimeException("Category name already exists!");
@@ -50,9 +47,11 @@ public class CategoryService {
 
         category.setName(request.name());
         category.setDescription(request.description());
+        category.setImageUrl(request.imageUrl()); 
         
         category = categoryRepo.save(category);
-        return new CategoryDTO(category.getId(), category.getName(), category.getDescription());
+        
+        return new CategoryDTO(category.getId(), category.getName(), category.getDescription(), category.getImageUrl());
     }
 
     @Transactional

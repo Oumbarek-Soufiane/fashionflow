@@ -3,6 +3,7 @@ export interface Category {
   id: string;        // The UUID from Postgres
   name: string;      // e.g., 'Jeans', 'Summer 2026'
   description?: string;
+  imageUrl?: string; // Add this line
 }
 
 export type Size = 'XS' | 'S' | 'M' | 'L' | 'XL' | 'XXL';

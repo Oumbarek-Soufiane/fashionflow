@@ -4,14 +4,20 @@ import {
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
+import { HttpClient } from '@angular/common/http';
 import { ProductCardComponent } from '../../shared/components/product-card/product-card.component';
 import { ProductService } from '../../core/services/product.service';
 import { RecommendationService } from '../../core/services/services';
 import { AuthService } from '../../core/services/auth.service';
-import { Product } from '../../core/models';
+import { Product, Category } from '../../core/models'; 
 import {
   animateHero, revealProductCards, revealRecommendationCards,
 } from '../../shared/animations/gsap.animations';
+
+// Updated to match the backend field 'imageUrl'
+interface CategoryView extends Category {
+  imageUrl?: string;
+}
 
 @Component({
   selector: 'app-home',
@@ -43,14 +49,14 @@ import {
     </section>
 
     <section class="cat-strip">
-      <a *ngFor="let cat of categoryCards" class="cat-item"
-        [routerLink]="['/catalog']" [queryParams]="{category: cat.value}">
+      <a *ngFor="let cat of categories()" class="cat-item"
+        [routerLink]="['/catalog']" [queryParams]="{categories: cat.name}">
         <div class="cat-img-wrap">
-          <img [src]="cat.image" [alt]="cat.nameKey | translate" />
+          <img [src]="cat.imageUrl || 'https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=500&q=80'" [alt]="cat.name" />
           <div class="cat-hover-overlay"></div>
         </div>
         <div class="cat-label">
-          <span class="cat-name">{{ cat.nameKey | translate }}</span>
+          <span class="cat-name">{{ cat.name }}</span>
           <span class="cat-count">{{ 'HOME.CATS.SHOP_NOW' | translate }}</span>
         </div>
       </a>
@@ -125,7 +131,7 @@ import {
       <div class="reco-track">
         <div class="reco-scroll" [style.transform]="'translateX(-' + recoOffset() + 'px)'">
           <div class="reco-card" *ngFor="let p of recoProducts()">
-           <div class="reco-image">
+            <div class="reco-image">
               <a [routerLink]="['/product', p.id]">
                 <img [src]="p.imageUrls[0] || 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&q=80'"
                   [alt]="p.name" />
@@ -156,24 +162,17 @@ import {
 export class HomeComponent implements OnInit, AfterViewInit {
   private productSvc = inject(ProductService);
   private recoSvc    = inject(RecommendationService);
+  private http       = inject(HttpClient); 
   auth               = inject(AuthService);
 
   newProducts  = signal<Product[]>([]);
   recoProducts = signal<Product[]>([]);
   recoOffset   = signal(0);
+  
+  categories   = signal<CategoryView[]>([]);
 
   readonly year = new Date().getFullYear();
 
-  // Replaced hardcoded names with translation keys
-  readonly categoryCards = [
-    { nameKey: 'HOME.CATS.TOPS',       value: 'TOPS',       image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&q=80' },
-    { nameKey: 'HOME.CATS.BOTTOMS',    value: 'BOTTOMS',    image: 'https://images.unsplash.com/photo-1542272604-787c3835535d?w=500&q=80' },
-    { nameKey: 'HOME.CATS.DRESSES',    value: 'DRESSES',    image: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500&q=80' },
-    { nameKey: 'HOME.CATS.OUTERWEAR',  value: 'OUTERWEAR',  image: 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=500&q=80' },
-    { nameKey: 'HOME.CATS.ACCESSORIES',value: 'ACCESSORIES',image: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=500&q=80' },
-  ];
-
-  // Replaced hardcoded titles and descriptions with translation keys
   readonly features = [
     { icon: '🚚', titleKey: 'HOME.PROMO.DELIVERY_TITLE', descKey: 'HOME.PROMO.DELIVERY_DESC' },
     { icon: '↩',  titleKey: 'HOME.PROMO.RETURNS_TITLE',  descKey: 'HOME.PROMO.RETURNS_DESC' },
@@ -182,6 +181,8 @@ export class HomeComponent implements OnInit, AfterViewInit {
   ];
 
   ngOnInit() {
+    this.fetchCategories();
+
     this.productSvc.getProducts({ sortBy: 'newest', pageSize: 8 }).subscribe(p => {
       this.newProducts.set(p.content);
       setTimeout(() => revealProductCards('.new-arrivals .products-grid'), 100);
@@ -194,6 +195,16 @@ export class HomeComponent implements OnInit, AfterViewInit {
     reco$.subscribe(r => {
       this.recoProducts.set(r.products);
       setTimeout(() => revealRecommendationCards(), 100);
+    });
+  }
+
+  // 👇 CLEANED UP: Just fetches the data directly into the signal 👇
+  fetchCategories() {
+    this.http.get<CategoryView[]>('http://localhost:8080/api/categories').subscribe({
+      next: (data) => {
+        this.categories.set(data);
+      },
+      error: (err) => console.error('Failed to fetch categories', err)
     });
   }
 

@@ -21,11 +21,8 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
         </button>
       </div>
 
-      <div class="table-controls" *ngIf="showForm()" style="flex-direction: column; gap: 15px; padding: 20px; border: 1px solid #ebedee; background: #f9f9f9; margin-bottom: 20px;">
-        <h3 style="margin: 0; font-weight: bold; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px;">
-          {{ editingId() ? ('ADMIN_PRODUCTS.BTN_EDIT' | translate) : ('ADMIN_CATEGORIES.BTN_ADD' | translate) }}
-        </h3>
-        
+      <div class="table-controls" *ngIf="showForm()" style="flex-direction: column; gap: 15px; padding: 20px; border: 1px solid #ebedee; background: #000000ff; margin-bottom: 20px;">
+      
         <div style="display: flex; gap: 15px; align-items: center; width: 100%; flex-wrap: wrap;">
           
           <input type="text" class="search-input" style="flex: 1; min-width: 200px; margin: 0;" 
@@ -33,6 +30,11 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
                  
           <input type="text" class="search-input" style="flex: 2; min-width: 250px; margin: 0;" 
                  [placeholder]="'ADMIN_CATEGORIES.DESC_PLACEHOLDER' | translate" [(ngModel)]="formModel.description" />
+
+          <div style="display: flex; align-items: center; gap: 10px; flex: 1; min-width: 250px; background: #fff; padding: 5px; border-radius: 4px;">
+            <input type="file" accept="image/*" (change)="onFileSelected($event)" style="flex: 1; color: #000;" />
+            <img *ngIf="formModel.imageUrl" [src]="formModel.imageUrl" alt="Preview" style="width: 32px; height: 32px; object-fit: cover; border-radius: 4px; border: 1px solid #ccc;">
+          </div>
           
           <div style="display: flex; gap: 15px; align-items: center;">
             <button class="btn-adidas" style="margin: 0; padding: 0 24px; height: 42px;" (click)="saveCategory()">
@@ -50,17 +52,23 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
         <table class="data-table">
           <thead>
             <tr>
+              <th>{{ 'ADMIN_CATEGORIES.TH_ID' | translate }}</th>
+              <th>Image</th>
               <th>{{ 'ADMIN_CATEGORIES.TH_NAME' | translate }}</th>
               <th>{{ 'ADMIN_CATEGORIES.TH_DESCRIPTION' | translate }}</th>
-              <th>ID</th>
               <th>{{ 'ADMIN_PRODUCTS.TH_ACTIONS' | translate }}</th>
             </tr>
           </thead>
           <tbody>
             <tr *ngFor="let c of categories()">
+              <td class="product-id" dir="ltr">#{{ c.id?.slice(0,8) }}...</td>
+              <td>
+                <img *ngIf="c.imageUrl" [src]="c.imageUrl" alt="{{ c.name }}" style="width: 48px; height: 48px; object-fit: cover; border-radius: 6px; background: #f4f4f4;">
+                <span *ngIf="!c.imageUrl" class="text-muted" style="font-size: 12px;">No Image</span>
+              </td>
               <td><p class="product-name">{{ c.name }}</p></td>
               <td><p class="text-muted">{{ c.description || '---' }}</p></td>
-              <td class="product-id" dir="ltr">#{{ c.id?.slice(0,8) }}...</td>
+             
               <td>
                 <div class="action-btns">
                   <button class="action-btn edit" (click)="editCategory(c)" style="margin-right: 10px; color: #000;">
@@ -89,10 +97,10 @@ export class AdminCategoriesComponent implements OnInit {
   loading = signal(true);
   showForm = signal(false);
   
-  // Track if we are editing an existing category
   editingId = signal<string | null>(null);
   
-  formModel = { name: '', description: '' };
+  // 👇 Added imageUrl to the form model 👇
+  formModel = { name: '', description: '', imageUrl: '' };
 
   ngOnInit() {
     this.loadCategories();
@@ -111,29 +119,43 @@ export class AdminCategoriesComponent implements OnInit {
 
   toggleForm() {
     if (this.showForm()) {
-      // If closing, reset the form completely
       this.resetForm();
     } else {
       this.showForm.set(true);
     }
   }
 
-  // 👇 PRE-FILLS THE FORM FOR EDITING 👇
-  editCategory(cat: any) {
-    this.formModel = { name: cat.name, description: cat.description };
-    this.editingId.set(cat.id);
-    this.showForm.set(true);
-    window.scrollTo({ top: 0, behavior: 'smooth' }); // Scroll to top to see the form
+  // 👇 NEW: Handles file selection and converts to Base64 👇
+  onFileSelected(event: Event) {
+    const file = (event.target as HTMLInputElement).files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        // Sets the imageUrl to a Base64 string that can be easily sent in your JSON payload
+        this.formModel.imageUrl = reader.result as string;
+      };
+      reader.readAsDataURL(file);
+    }
   }
 
-  // 👇 HANDLES BOTH CREATE AND UPDATE 👇
+  editCategory(cat: any) {
+    // 👇 Ensure imageUrl is pulled from the DB record 👇
+    this.formModel = { 
+      name: cat.name, 
+      description: cat.description,
+      imageUrl: cat.imageUrl || '' 
+    };
+    this.editingId.set(cat.id);
+    this.showForm.set(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' }); 
+  }
+
   saveCategory() {
     if (!this.formModel.name) return;
 
     const id = this.editingId();
 
     if (id) {
-      // UPDATE (PUT)
       this.http.put(`http://localhost:8080/api/categories/${id}`, this.formModel).subscribe({
         next: () => {
           this.resetForm();
@@ -141,7 +163,6 @@ export class AdminCategoriesComponent implements OnInit {
         }
       });
     } else {
-      // CREATE (POST)
       this.http.post('http://localhost:8080/api/categories', this.formModel).subscribe({
         next: () => {
           this.resetForm();
@@ -163,9 +184,9 @@ export class AdminCategoriesComponent implements OnInit {
     });
   }
 
-  // Helper to clear everything out
   private resetForm() {
-    this.formModel = { name: '', description: '' };
+    // 👇 Reset imageUrl as well 👇
+    this.formModel = { name: '', description: '', imageUrl: '' };
     this.editingId.set(null);
     this.showForm.set(false);
   }

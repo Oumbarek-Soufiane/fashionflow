@@ -221,7 +221,7 @@ export class CatalogComponent implements OnInit, AfterViewInit, OnDestroy {
       this.categories.set(cats);
       
       // 2. Then check URL parameters to see if we landed on a category page
-      const catParam = this.route.snapshot.queryParamMap.get('category');
+      const catParam = this.route.snapshot.queryParamMap.get('categories');
       if (catParam) {
         // Try matching by ID or exact name
         const matched = cats.find(c => c.id === catParam || c.name.toLowerCase() === catParam.toLowerCase());

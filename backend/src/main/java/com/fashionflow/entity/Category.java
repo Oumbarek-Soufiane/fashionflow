@@ -20,6 +20,9 @@ public class Category implements Serializable {
 
     @Column(length = 500)
     private String description;
+    @Lob
+    @Column(name = "image_url", columnDefinition = "TEXT") 
+    private String imageUrl;
 
     // 👇 ADD THIS SECTION 👇
     @OneToMany(

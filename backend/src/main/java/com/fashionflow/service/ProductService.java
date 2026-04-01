@@ -158,7 +158,8 @@ public class ProductService {
             catDto = new CategoryDTO(
                 p.getCategory().getId(), 
                 p.getCategory().getName(), 
-                p.getCategory().getDescription()
+                p.getCategory().getDescription(),
+                p.getCategory().getImageUrl() 
             );
         }
 

@@ -5,5 +5,6 @@ import java.util.UUID;
 public record CategoryDTO(
     UUID id, 
     String name, 
-    String description
-)implements Serializable {}
+    String description,
+    String imageUrl // 👇 Added this field
+) implements Serializable {}
