@@ -53,10 +53,10 @@ jobs:
         continue-on-error: true
 
       - name: Build Docker image
-        run: docker build -t $IMAGE_PREFIX/backend:${{ github.sha }} .
+        run: docker build --label org.opencontainers.image.source=https://github.com/${{ github.repository }} -t $IMAGE_PREFIX/backend:${{ github.sha }} .
 
       - name: Trivy security scan (report only)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@0.35.0  # known-safe release after the March 2026 supply-chain incident
         with:
           image-ref: ${{ env.IMAGE_PREFIX }}/backend:${{ github.sha }}
           format: table
@@ -102,7 +102,7 @@ jobs:
         run: npm run build:prod
 
       - name: Build Docker image
-        run: docker build -t $IMAGE_PREFIX/frontend:${{ github.sha }} .
+        run: docker build --label org.opencontainers.image.source=https://github.com/${{ github.repository }} -t $IMAGE_PREFIX/frontend:${{ github.sha }} .
 
       - name: Publish image to GitHub Container Registry
         if: env.PUBLISH == 'true'
@@ -139,7 +139,7 @@ jobs:
         run: python -m pytest -q
 
       - name: Build Docker image
-        run: docker build -t $IMAGE_PREFIX/ai-engine:${{ github.sha }} .
+        run: docker build --label org.opencontainers.image.source=https://github.com/${{ github.repository }} -t $IMAGE_PREFIX/ai-engine:${{ github.sha }} .
 
       - name: Publish image to GitHub Container Registry
         if: env.PUBLISH == 'true'
