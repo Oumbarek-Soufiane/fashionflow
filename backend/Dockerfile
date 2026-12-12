@@ -1,20 +1,19 @@
 # ── Stage 1: Build ────────────────────────────────────────
-FROM eclipse-temurin:21-jdk-alpine AS builder
+FROM maven:3.9-eclipse-temurin-21-alpine AS builder
 WORKDIR /build
 
 # Cache Maven dependencies
-COPY mvnw pom.xml ./
-COPY .mvn .mvn
-RUN ./mvnw dependency:go-offline -q
+COPY pom.xml ./
+RUN mvn -B -q dependency:go-offline
 
 # Build application
 COPY src ./src
-RUN ./mvnw package -DskipTests -q
+RUN mvn -B -q package -DskipTests && cp target/*.jar app.jar
 
 # ── Stage 2: Extract layers ───────────────────────────────
 FROM builder AS extractor
 WORKDIR /build
-RUN java -Djarmode=layertools -jar target/*.jar extract
+RUN java -Djarmode=layertools -jar app.jar extract
 
 # ── Stage 3: Runtime (distroless for security) ────────────
 FROM gcr.io/distroless/java21-debian12:nonroot

@@ -73,7 +73,7 @@ spec:
       terminationGracePeriodSeconds: 60
       containers:
         - name: backend
-          image: fashionflow/backend:latest
+          image: ghcr.io/oumbarek-soufiane/fashionflow/backend:latest
           imagePullPolicy: Always
           ports:
             - containerPort: 8080
@@ -176,7 +176,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: fashionflow/frontend:latest
+          image: ghcr.io/oumbarek-soufiane/fashionflow/frontend:latest
           ports:
             - containerPort: 80
           resources:
@@ -228,7 +228,7 @@ spec:
     spec:
       containers:
         - name: ai-engine
-          image: fashionflow/ai-engine:latest
+          image: ghcr.io/oumbarek-soufiane/fashionflow/ai-engine:latest
           ports:
             - containerPort: 8001
           env:

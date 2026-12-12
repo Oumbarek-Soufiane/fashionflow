@@ -101,7 +101,7 @@ npm start          # Dev server at http://localhost:4200
 docker compose up postgres redis kafka -d
 
 cd backend
-./mvnw spring-boot:run
+mvn spring-boot:run
 # Runs at http://localhost:8080
 ```
 
@@ -237,12 +237,13 @@ Push / PR ─┬─ Backend   → JDK 21 · mvn test        (JUnit 5 + Mockito)
 **Delivery pipeline** ([`.github/workflows/ci-cd.yml`](.github/workflows/ci-cd.yml)) on every push to `main`:
 
 ```
-Push → Backend Tests → SonarQube → Trivy Scan → Docker Build
-     → Frontend Build → Docker Build
-     → AI Engine Tests → Docker Build
-     → Deploy to Kubernetes (rolling update)
-     → Auto-rollback on failure
+Push → Backend   → mvn verify → Docker build → Trivy scan → publish image
+     → Frontend  → unit tests → production build → Docker build → publish image
+     → AI Engine → pytest → Docker build → publish image
+     → Deploy to Kubernetes (rolling update, auto-rollback on failure)
 ```
+
+Images are published to GitHub Container Registry as `ghcr.io/oumbarek-soufiane/fashionflow/{backend,frontend,ai-engine}`, tagged with the commit SHA and `latest`. The Kubernetes step runs once a `KUBECONFIG` repository secret is added; until then the run summary lists the published images. SonarQube analysis runs when a `SONAR_TOKEN` secret is set.
 
 ---
 
