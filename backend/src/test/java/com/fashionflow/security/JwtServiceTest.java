@@ -9,6 +9,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import java.util.Base64;
+import java.util.Date;
 import java.util.List;
 import java.util.UUID;
 
@@ -55,11 +56,15 @@ class JwtServiceTest {
     void accessTokenClaims() {
         String token = jwt.generateAccessToken(user);
 
-        assertThat(jwt.extractUsername(token)).isEqualTo("sara@fashionflow.ma");
-        assertThat(jwt.extractClaim(token, c -> c.get("role", String.class))).isEqualTo("ROLE_ADMIN");
-        assertThat(jwt.extractClaim(token, c -> c.get("firstName", String.class))).isEqualTo("Sara");
-        assertThat(jwt.extractClaim(token, c -> c.get("userId", String.class)))
-            .isEqualTo("11111111-2222-3333-4444-555555555555");
+        String subject = jwt.extractUsername(token);
+        String role = jwt.extractClaim(token, c -> c.get("role", String.class));
+        String firstName = jwt.extractClaim(token, c -> c.get("firstName", String.class));
+        String userId = jwt.extractClaim(token, c -> c.get("userId", String.class));
+
+        assertThat(subject).isEqualTo("sara@fashionflow.ma");
+        assertThat(role).isEqualTo("ROLE_ADMIN");
+        assertThat(firstName).isEqualTo("Sara");
+        assertThat(userId).isEqualTo("11111111-2222-3333-4444-555555555555");
     }
 
     @Test
@@ -68,9 +73,12 @@ class JwtServiceTest {
         String access = jwt.generateAccessToken(user);
         String refresh = jwt.generateRefreshToken(user);
 
-        assertThat(jwt.extractClaim(refresh, c -> c.get("type", String.class))).isEqualTo("refresh");
-        assertThat(jwt.extractClaim(refresh, Claims::getExpiration))
-            .isAfter(jwt.extractClaim(access, Claims::getExpiration));
+        String type = jwt.extractClaim(refresh, c -> c.get("type", String.class));
+        Date refreshExpiry = jwt.extractClaim(refresh, Claims::getExpiration);
+        Date accessExpiry = jwt.extractClaim(access, Claims::getExpiration);
+
+        assertThat(type).isEqualTo("refresh");
+        assertThat(refreshExpiry).isAfter(accessExpiry);
     }
 
     @Test

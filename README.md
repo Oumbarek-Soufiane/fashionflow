@@ -226,12 +226,22 @@ kubectl get hpa -n fashionflow
 
 ## 🔄 CI/CD
 
-GitHub Actions ([`.github/workflows/tests.yml`](.github/workflows/tests.yml)) runs the three test suites in parallel on every push to `main` and on every pull request:
+**Tests** ([`.github/workflows/tests.yml`](.github/workflows/tests.yml)) runs the three test suites in parallel on every push to `main` and on every pull request:
 
 ```
 Push / PR ─┬─ Backend   → JDK 21 · mvn test        (JUnit 5 + Mockito)
            ├─ AI engine → Python 3.12 · pytest     (FastAPI TestClient)
            └─ Frontend  → Node 20 · ng test        (Jasmine + Karma, headless Chrome)
+```
+
+**Delivery pipeline** ([`.github/workflows/ci-cd.yml`](.github/workflows/ci-cd.yml)) on every push to `main`:
+
+```
+Push → Backend Tests → SonarQube → Trivy Scan → Docker Build
+     → Frontend Build → Docker Build
+     → AI Engine Tests → Docker Build
+     → Deploy to Kubernetes (rolling update)
+     → Auto-rollback on failure
 ```
 
 ---
