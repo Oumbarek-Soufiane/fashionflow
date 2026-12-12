@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Build output
+backend/target/
+frontend/dist/
+frontend/.angular/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Test reports
+frontend/coverage/
+
+# Secrets — copy .env.example to .env and fill in your own keys
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
