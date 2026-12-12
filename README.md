@@ -1,5 +1,7 @@
 # 🧵 FashionFlow — Full-Stack E-Commerce Platform
 
+[![Tests](https://github.com/Oumbarek-Soufiane/fashionflow/actions/workflows/tests.yml/badge.svg)](https://github.com/Oumbarek-Soufiane/fashionflow/actions/workflows/tests.yml)
+
 > Enterprise-grade clothing store built with **Spring Boot 3.2**, **Angular 17**, **Docker**, **Kubernetes**, **Stripe payments** and an **AI recommendation engine**.
 
 ---
@@ -224,14 +226,12 @@ kubectl get hpa -n fashionflow
 
 ## 🔄 CI/CD
 
-GitHub Actions pipeline on every push to `main`:
+GitHub Actions ([`.github/workflows/tests.yml`](.github/workflows/tests.yml)) runs the three test suites in parallel on every push to `main` and on every pull request:
 
 ```
-Push → Backend Tests → SonarQube → Trivy Scan → Docker Build
-     → Frontend Build → Docker Build
-     → AI Engine Tests → Docker Build
-     → Deploy to Kubernetes (rolling update)
-     → Auto-rollback on failure
+Push / PR ─┬─ Backend   → JDK 21 · mvn test        (JUnit 5 + Mockito)
+           ├─ AI engine → Python 3.12 · pytest     (FastAPI TestClient)
+           └─ Frontend  → Node 20 · ng test        (Jasmine + Karma, headless Chrome)
 ```
 
 ---
@@ -251,15 +251,29 @@ Spring Boot exposes metrics at `/actuator/prometheus`
 
 ## 🧪 Testing
 
+**75 automated tests** across the three services. External systems (PostgreSQL, Stripe, Kafka) are mocked, so the suites run in seconds with no setup.
+
+| Service | Suite | Tests | What it checks |
+|---|---|---|---|
+| Backend | `JwtServiceTest` | 7 | Token claims, refresh tokens, expiry, wrong user, forged signature, malformed tokens |
+| Backend | `OrderServiceTest` | 9 | Checkout totals, stock reservation (no overselling), size validation, unknown user/product, status changes, Stripe webhook confirmation |
+| Backend | `ImageUploadServiceTest` | 7 | Allowed types, 10 MB limit, empty files, unique UUID file names, batch uploads, deletion |
+| AI engine | `tests/test_engine.py` | 22 | SVD collaborative filter, taste-group recommendations, exclusions, score normalisation, similar items, cold-start fallback to trending, 503 when not ready, training edge cases |
+| Frontend | `cart.service.spec.ts` | 11 | Signals-based basket: add/merge/remove, quantities, subtotal, localStorage persistence and corrupted data |
+| Frontend | `auth.guard.spec.ts` | 7 | Customer, admin and guest route guards and redirects |
+| Frontend | `jwt.interceptor.spec.ts` | 6 | Bearer header, public auth endpoints, automatic token refresh on 401, sign-out when refresh fails |
+
+Run them locally:
+
 ```bash
-# Backend unit + integration tests
-cd backend && ./mvnw test
+# Backend
+cd backend && mvn test
 
-# Frontend unit tests
-cd frontend && npm test
+# AI engine
+cd ai-engine && pip install -r requirements.txt pytest && pytest -q
 
-# AI engine tests
-cd ai-engine && python -m pytest tests/ -v
+# Frontend (headless Chrome)
+cd frontend && npm ci && npm run test:ci
 ```
 
 ---
