@@ -261,7 +261,7 @@ Spring Boot exposes metrics at `/actuator/prometheus`
 
 ## 🧪 Testing
 
-**75 automated tests** across the three services. External systems (PostgreSQL, Stripe, Kafka) are mocked, so the suites run in seconds with no setup.
+**69 automated tests** across the three services. External systems (PostgreSQL, Stripe, Kafka) are mocked, so the suites run in seconds with no setup.
 
 | Service | Suite | Tests | What it checks |
 |---|---|---|---|
